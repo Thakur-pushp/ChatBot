@@ -1,0 +1,81 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body{
+    margin: 0;
+    padding: 0;
+}
+
+.head{
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: #171717;
+    color: ivory;
+    padding: 1.2%;
+}
+
+.main-screen{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #212121;
+    height: 100vh;
+    position: relative;
+}
+
+
+#input{
+    position: absolute;
+    bottom: 2%;
+    right: 15%;
+    padding: 1%;
+    width: 70%;
+    background-color: #343434;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+}
+input{
+    position: absolute;
+    bottom: 2%;
+    right: 15%;
+    padding: 1%;
+    width: 70%;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: large;
+}
+
+.main-screen .user{
+    /* background-color: green; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.main-screen .message{
+    background-color: green;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    margin: 10px;
+    padding: 10px;
+    font-size: large;
+    border-radius: 10px;
+}
+
+.main-screen .bot{
+    /* background-color: black; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}

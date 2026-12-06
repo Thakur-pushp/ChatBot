@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Chat Bot</title>
+</head>
+<body>
+    <head>
+    <div class="head">
+        <div class="logo">
+            <h1>ChatBot</h1>
+        </div>
+    </div>
+    </head>
+    <main>
+        <div class="main-screen">
+            <div class="bot">
+                {% for i in replylst %}
+                    {% if i %}
+                        {{i}}
+                    {% endif %}
+                {% endfor %}
+                <div class="message">
+                {% if reply %}
+                    {{reply}}
+                {% endif %}
+                </div>
+            </div>
+            <div class="user">
+                {% if user %}
+                    {{ user }}
+                {% endif %}
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="foot">
+            <form action="/" method="post">
+                <input type="text" name="querry" id="input" placeholder="Ask ChatBot">
+            </form>
+        </div>
+    </footer>
+</body>
+</html>
