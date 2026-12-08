@@ -18,6 +18,8 @@ html,body{
     color: ivory;
     padding: 1.2%;
     height: 80px;
+    display: flex;
+    align-items: center;
 }
 
 .main-screen{
@@ -29,12 +31,13 @@ html,body{
     position: relative;
     overflow-y: scroll;
     gap: 13px;
+    align-items: stretch;
 }
 
 
 #input{
-    position: absolute;
-    bottom: 2%;
+    position: fixed;
+    bottom: 0;
     right: 15%;
     padding: 1%;
     width: 70%;
@@ -44,8 +47,8 @@ html,body{
     border-radius: 10px;
 }
 input{
-    position: absolute;
-    bottom: 2%;
+    position: fixed;
+    bottom: 0;
     right: 15%;
     padding: 1%;
     width: 70%;
@@ -66,9 +69,6 @@ input{
 
 .main-screen .message{
     background-color: green;
-    /* display: flex;
-    justify-content: center;
-    align-items: center; */
     color: white;
     margin: 10px;
     padding: 10px;

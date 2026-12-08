@@ -16,26 +16,22 @@
     </head>
     <main>
         <div class="main-screen">
-    
-            <div class="user">
-                <div class="message">
-                {% if user %}
-                    {{ user }}
-                {% endif %}
-                </div>
-            </div>
 
-            <div class="bot">
-                <!-- {% for i in replylst %}
-                    {% if i %}
-                        {{i}}
-                    {% endif %}
-                {% endfor %}
-                <hr> -->
-                {% if reply %}
-                    {{reply|safe}}
+            {% for chat in chathistory %}
+                {% if chat.role == "user" %}
+                    <div class="user">
+                        <div class="message">
+                            {{chat.message}}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="bot">
+                        {{chat.message|safe}}
+                        <br><br>
+                        <hr>
+                    </div>
                 {% endif %}
-            </div>
+            {% endfor %}
         </div>
     </main>
     <footer>
