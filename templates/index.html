@@ -4,33 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/style.css">
-    <title>Chat Bot</title>
+    <title>🤖Chat Bot</title>
 </head>
 <body>
     <head>
     <div class="head">
         <div class="logo">
-            <h1>ChatBot</h1>
+            <h1>🤖ChatBot</h1>
         </div>
     </div>
     </head>
     <main>
         <div class="main-screen">
+    
+            <div class="user">
+                <div class="message">
+                {% if user %}
+                    {{ user }}
+                {% endif %}
+                </div>
+            </div>
+
             <div class="bot">
-                {% for i in replylst %}
+                <!-- {% for i in replylst %}
                     {% if i %}
                         {{i}}
                     {% endif %}
                 {% endfor %}
-                <div class="message">
+                <hr> -->
                 {% if reply %}
-                    {{reply}}
-                {% endif %}
-                </div>
-            </div>
-            <div class="user">
-                {% if user %}
-                    {{ user }}
+                    {{reply|safe}}
                 {% endif %}
             </div>
         </div>

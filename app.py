@@ -4,29 +4,30 @@ from dotenv import load_dotenv
 load_dotenv()
 from google import genai
 from google.genai import errors
+import markdown, bleach
 
 app = Flask(__name__)
 client = genai.Client(api_key= os.getenv("GEMINI_API_KEY"))
 chat = client.chats.create(model="gemini-3.5-flash-lite")
 
+userlst =[]
+replylst = []
+
 @app.route('/',methods=['GET','POST'])
 def home():
-    userlst = []
-    replylst = []
     user = ''
     reply=''
     if request.method == 'POST':
-        userlst.append(user)
-        replylst.append(reply)
         user = request.form.get('querry', '').strip()
         try:
-            reply = chat.send_message(user)
+            raw_reply = chat.send_message(user).text
+            reply = markdown.markdown(raw_reply, extensions=["fenced_code","tables"])
+            reply = bleach.clean(reply, tags=["p", "br", "strong", "em", "h1", "h2", "h3","ul", "ol", "li", "pre", "code", "blockquote","a", "hr", "table", "thead", "tbody", "tr", "th", "td"],attributes={"a": ["href", "title"]},protocols=["http", "https", "mailto"],strip=True)
         except errors.ServerError:
             reply = "Server is Busy Please Try again Later"
         except errors.APIError as e:
             reply = f'API ERROR {e.code}: {e.message}'
-        reply = reply.text
-    return render_template('index.html',user=user,reply=reply)
+    return render_template('index.html',user=user,reply=reply,userlst=userlst,replylst=replylst)
 
 
 if __name__ == '__main__':
