@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/style.css">
-    <title>🤖Chat Bot</title>
+    <link rel="shortcut icon" href="/static/happyai.png" type="image/x-icon">
+    <title>Happy AI</title>
 </head>
 <body>
     <head>
     <div class="head">
         <div class="logo">
-            <h1>🤖ChatBot</h1>
+            <img src="/static/happyai.png" alt="Happy AI" height="60px">
+            <h1>Happy AI</h1>
         </div>
     </div>
     </head>
@@ -27,11 +29,17 @@
                 {% else %}
                     <div class="bot">
                         {{chat.message|safe}}
-                        <br><br>
                         <hr>
+                        <br><br><br><br>
                     </div>
                 {% endif %}
             {% endfor %}
+            <div class="loading" id="loading">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <span>Bot is thinking...</span>
+            </div>
         </div>
     </main>
     <footer>
@@ -41,5 +49,7 @@
             </form>
         </div>
     </footer>
+
+    <script src="/static/script.js"></script>
 </body>
 </html>
